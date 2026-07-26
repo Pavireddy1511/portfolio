@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lakshmi Pavitra Battula — Full Stack Developer</title>
+  <meta name="description" content="Portfolio of Lakshmi Pavitra Battula — Full Stack Developer & SDE aspirant. Python, JavaScript, ML/NLP projects, AWS certified." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>" />
+</head>
+<body>
+
+  <!-- Live animated background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- ===== Navbar ===== -->
+  <header class="nav glass">
+    <a href="#home" class="nav-logo"><img src="assets/profile.jpg" alt="Pavitra" class="nav-avatar" />Pavitra<span class="dot">.</span></a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#extracurriculars">Activities</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#live-writing">Live Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="nav-burger" class="icon-btn burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow mono">// hello, world 👋</p>
+        <h1 class="hero-name">Lakshmi Pavitra<br /><span class="grad-text">Battula</span></h1>
+        <p class="hero-typing mono"><span id="hero-typed"></span><span class="caret">|</span></p>
+        <p class="hero-tagline" id="hero-tagline"></p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View my work</a>
+          <a href="#" id="resume-btn" class="btn btn-ghost" target="_blank" rel="noopener">⬇ Download Resume</a>
+          <a href="#contact" class="btn btn-ghost">Contact me</a>
+        </div>
+        <div class="hero-socials" id="hero-socials"></div>
+      </div>
+      <div class="hero-photo-wrap float-anim">
+        <div class="hero-photo-frame">
+          <img src="assets/profile.jpg" alt="Lakshmi Pavitra Battula" class="hero-photo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="section">
+      <h2 class="section-title"><span class="mono section-num">01</span> About</h2>
+      <div class="about-grid">
+        <div class="glass card about-text" id="about-text"></div>
+        <div class="about-stats" id="about-stats"></div>
+      </div>
+    </section>
+
+    <!-- ===== Education ===== -->
+    <section id="education" class="section">
+      <h2 class="section-title"><span class="mono section-num">02</span> Education</h2>
+      <div id="education-list"></div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section id="experience" class="section">
+      <h2 class="section-title"><span class="mono section-num">03</span> Experience</h2>
+      <div class="timeline" id="experience-list"></div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" class="section">
+      <h2 class="section-title"><span class="mono section-num">04</span> Skills</h2>
+      <p class="section-sub">Everything below loads from <code class="mono">data.js</code> — add a skill there and it appears here instantly.</p>
+      <div class="skills-grid" id="skills-grid"></div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="section">
+      <h2 class="section-title"><span class="mono section-num">05</span> Projects</h2>
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- ===== Extracurriculars ===== -->
+    <section id="extracurriculars" class="section">
+      <h2 class="section-title"><span class="mono section-num">06</span> Achievements &amp; Extracurriculars</h2>
+      <div class="glass card">
+        <ul class="extra-list" id="extra-list"></ul>
+      </div>
+    </section>
+
+    <!-- ===== Certificates ===== -->
+    <section id="certificates" class="section">
+      <h2 class="section-title"><span class="mono section-num">07</span> Certificates</h2>
+      <div class="certs-grid" id="certs-grid"></div>
+    </section>
+
+    <!-- ===== Live Writing ===== -->
+    <section id="live-writing" class="section">
+      <h2 class="section-title"><span class="mono section-num">08</span> Live Writing</h2>
+      <p class="section-sub">My story, written live — line by line.</p>
+      <div class="glass terminal">
+        <div class="terminal-bar"><i></i><i></i><i></i><span class="mono">~/pavitra/story.js — live</span></div>
+        <pre class="terminal-body mono" id="terminal-body"></pre>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="section">
+      <h2 class="section-title"><span class="mono section-num">09</span> Contact</h2>
+      <div class="contact-grid">
+        <div class="glass card contact-info">
+          <h3>Let's build something together ✨</h3>
+          <p>Open to Full Stack / SDE internships and opportunities. The fastest way to reach me is email or LinkedIn.</p>
+          <div id="contact-links" class="contact-links"></div>
+        </div>
+        <form class="glass card contact-form" id="contact-form">
+          <label>Your name<input type="text" name="name" placeholder="Jane Doe" required /></label>
+          <label>Your email<input type="email" name="email" placeholder="jane@email.com" required /></label>
+          <label>Message<textarea name="message" rows="4" placeholder="Hi Pavitra, ..." required></textarea></label>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-note" id="form-note"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Lakshmi Pavitra Battula · Designed &amp; built with 💜 and lots of ☕</p>
+  </footer>
+
+  <!-- ===== Back to top ===== -->
+  <button id="to-top" class="to-top glass" aria-label="Scroll back to top" hidden>↑</button>
+
+  <!-- ===== AI Chatbot ===== -->
+  <button id="chat-fab" class="chat-fab" aria-label="Open AI assistant">
+    <span class="chat-fab-icon">✦</span>
+  </button>
+  <div id="chat-panel" class="chat-panel glass" role="dialog" aria-label="AI assistant" hidden>
+    <div class="chat-head">
+      <div>
+        <strong>Pavi·Bot</strong>
+        <span class="chat-status"><i></i> online</span>
+      </div>
+      <button id="chat-close" class="icon-btn" aria-label="Close chat">✕</button>
+    </div>
+    <div class="chat-body" id="chat-body"></div>
+    <div class="chat-quick" id="chat-quick"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
