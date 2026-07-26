@@ -13,7 +13,7 @@ const RESUME = {
   email: "pavithrareddybatthula@gmail.com",
 
   /* Paste your resume link here (Google Drive / PDF URL). Leave "" until ready. */
-  resumeUrl: "https://drive.google.com/file/d/1KPFJoDOsp1H6b58uoz-x1OtRRJqpXP--/view?usp=sharing",
+  resumeUrl: "https://drive.google.com/file/d/1HvLNkA5OpXsX2etFqb7uwImiKPCtAakX/view?usp=sharing",
 
   links: {
     linkedin: "https://www.linkedin.com/in/lakshmi-pavitra",
